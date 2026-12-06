@@ -32,7 +32,7 @@ app.use(express.json()); // Parses data as JSON
 app.use(express.text()); // Parses data as text
 app.use(express.urlencoded({ extended: false })); // Parses data as URL-encoded
 
-// Γ£à Handle Invalid JSON Errors
+// ╬ô┬ú├á Handle Invalid JSON Errors
 app.use(
   (
     err: SyntaxError & { status?: number; body?: any },
@@ -71,12 +71,12 @@ app.get("/", (req, res) => {
   });
 });
 
-// Γ£à Handle 404 Routes
+// ╬ô┬ú├á Handle 404 Routes
 app.use((req, res) => {
   return res.status(400).send({ message: "Route does not exist" });
 });
 
-// Γ£à Handle Global Errors
+// ╬ô┬ú├á Handle Global Errors
 app.use((err: SyntaxError, req: Request, res: Response, next: NextFunction) => {
   console.error(err);
   res.status(500).send({ message: "Internal Server Error" });
